@@ -31,7 +31,7 @@ VERSION = "1.0.0"
 AUTHOR = "MCFF Research Team"
 AUTHOR_EMAIL = "mcff-research@example.com"
 DESCRIPTION = "Multi-modal Cognitive Fusion Framework for Few-Shot Catalyst Design"
-URL = "https://github.com/demaxiya567/TabPFN-MCFF"
+URL = "https://github.com/demaxiya567/MCFF"
 LICENSE = "Apache-2.0"
 
 CLASSIFIERS = [

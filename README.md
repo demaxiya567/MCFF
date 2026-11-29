@@ -1,11 +1,13 @@
 # TabPFN-MCFF: An Implementation of the Multi-modal Cognitive Fusion Framework
 
-> This repository contains the official open-source implementation of the **Multi-modal Cognitive Fusion Framework (MCFF)**, as described in our publication. As our work builds upon and extends the TabPFN architecture, this implementation is named **TabPFN-MCFF** in accordance with its license requirements.
+> This repository contains the implementation of the **Multi-modal Cognitive Fusion Framework (MCFF)**, as described in our publication. The distributed implementation is named **TabPFN-MCFF** because it incorporates and builds upon TabPFN v2 source code.
 
 [![Python Version](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://python.org)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Research](https://img.shields.io/badge/research-catalyst_design-orange.svg)]()
 > **Built with TabPFN**
+>
+> This repository incorporates TabPFN v2 source code. The TabPFN attribution notice and license are preserved in [LICENSE-TabPFN](LICENSE-TabPFN) and [TabPFN/LICENSE](TabPFN/LICENSE).
 
 ## Overview
 
