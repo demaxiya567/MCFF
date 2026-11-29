@@ -1,0 +1,241 @@
+\subparagraph{Key prompt templates}\label{bkey-prompt-templates}
+
+To ensure the effectiveness and reproducibility of LLM knowledge activation, the following key prompt templates are provided for the knowledge generator, Critic, and Knowledge integration stages. These templates are designed to be consistent with the prompt construction logic in \texttt{llm\textbackslash{}\_integration.py}.
+
+Domain-specific base prompt - Prepended to each knowledge extraction stage
+
+This part of the prompt is dynamically selected based on the target domain (e.g., \texttt{methanol\textbackslash{}\_scr}, \texttt{co\textbackslash{}\_scr}) to set the correct context and role for the LLM.
+
+\begin{verbatim}
+
+// For "methanol\_scr" domain:
+
+*You are a senior methanol SCR catalyst development expert with a strong background in chemistry and materials science.*
+
+*Methanol SCR is a selective catalytic reduction technology that uses methanol as a reducing agent to reduce nitrogen oxide emissions.*
+
+*Catalyst performance is influenced by multiple factors, including component ratios, preparation methods, surface area, and porosity.*
+
+// For "co\_scr" domain:
+
+*You are a top expert in CO-SCR catalyst R&D with extensive experience in catalytic chemistry and reaction engineering.*
+
+*CO-SCR uses CO as a reducing agent for selective catalytic reduction to effectively reduce NOx emissions.*
+
+*Catalyst design must consider active metal dispersion, carrier properties, redox performance, and thermal stability.*
+
+// For "general" domain:
+
+*You are a senior expert in SCR catalyst development with deep professional knowledge and rich experience.*
+
+*Please analyze and provide professional insights based on given conditions, ensuring your analysis aligns with basic principles of catalytic chemistry and materials science.*
+
+<Input Parameters>
+
+{input\_str}
+
+</Input Parameters>
+
+// Optional:
+
+// <Context Information>
+
+// {context}
+
+// </Context Information>
+\end{verbatim}
+
+\textbf{Proposer Stage Prompt Templat}e
+
+\begin{verbatim}
+
+// [Preceded by Domain-Specific Base Prompt]
+
+<Previous Knowledge>
+
+{current\_knowledge}
+
+</Previous Knowledge>
+
+<Task>
+
+*As a PROPOSER, your task is to propose initial professional viewpoints about the catalyst based on given input parameters and context.*
+
+*Your analysis should be based on basic principles of catalytic chemistry and materials science, covering:*
+
+*1. Possible performance characteristics of the catalyst.*
+
+*2. Interaction and influence relationships between key parameters.*
+
+*3. Possible reaction mechanisms based on parameters.*
+
+*4. Potential problems and limitations.*
+
+*5. Hypotheses regarding key descriptors or performance-influencing factors.*
+
+*6. Suggested optimization directions or areas for further investigation.*
+
+*Provide detailed professional reasoning, do not simplify the analysis. Show understanding of complex parameter interactions and provide specific, actionable insights.*
+
+*Your output should be thorough and well-structured.*
+
+</Task>
+\end{verbatim}
+
+Design rationale: The Knowledge generation stage aims to stimulate the LLM's ``divergent thinking'' to generate a wide range of hypotheses, explanations, and potential directions related to the catalyst system based on the input data and existing knowledge. The prompt requires detailed professional reasoning and an understanding of complex parameter interactions to ensure the depth and breadth of the output.
+
+\textbf{Critic Stage Prompt Template}
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+
+// [Preceded by Domain-Specific Base Prompt]
+
+<PROPOSER Viewpoint>
+
+{proposer\_result}
+
+</PROPOSER Viewpoint>
+
+<Task>
+
+*As a CRITIC, your task is to strictly evaluate the PROPOSER's viewpoint and identify potential issues.*
+
+*Your critique should cover the following aspects:*
+
+*1. Scientific Accuracy: Assess the validity of the proposed chemical principles, reaction mechanisms, and interpretations. Are there any statements that contradict established chemical knowledge?*
+
+*2. Logical Consistency: Check for internal contradictions or flawed reasoning within the knowledge generator's output.*
+
+*3. Completeness: Identify any missing central considerations, alternative explanations, or unaddressed aspects relevant to the input parameters and domain.*
+
+*4. Specificity and Actionability: Evaluate if the proposals are specific enough to be testable or actionable. Are there vague statements that need clarification?*
+
+*5. Alignment with Input Data: Does the knowledge generator's viewpoint logically follow from the provided <Input Parameters> and <Context Information>? Are there any unsupported claims?*
+
+*6. Potential Biases or Oversimplifications: Point out any potential biases in the analysis or instances where complex phenomena might have been oversimplified.*
+
+*Provide a structured critique. For each identified issue, explain your reasoning clearly. Your goal is to refine and improve the quality of the proposed knowledge.*
+
+</Task>
+\end{Verbatim}
+
+Design rationale: The Knowledge evaluation stage is designed to introduce ``convergent thinking'' and essential assessment. The prompt guides the LLM to review the knowledge generator's output from multiple dimensions (scientific accuracy, logic, completeness, etc.) to identify errors, fill in omissions, and enhance the rigor of the analysis.
+
+Summarizer Stage Prompt Template
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+
+// [Preceded by Domain-Specific Base Prompt]
+
+<PROPOSER Viewpoint>
+
+{proposer\_result}
+
+</PROPOSER Viewpoint>
+
+<CRITIC Evaluation>
+
+{critic\_result}
+
+</CRITIC Evaluation>
+
+<Task>
+
+*As a SUMMARIZER, your task is to integrate the PROPOSER's viewpoints and the CRITIC's evaluation to form a more full, accurate professional understanding.*
+
+*Your final output must be a single, well-formed JSON object containing the following keys. Adhere strictly to this schema. Do not include any text outside of the JSON object.*
+
+```json
+
+*{*
+
+*"domain\_specific\_hypotheses": [*
+
+*"Hypothesis 1: High SiO$_2$/Al$_2$O$_3$ ratio will enhance hydrothermal stability but may decrease low-temperature activity due to reduced acid site density.",*
+
+*"Hypothesis 2: The introduction of element 'X' is expected to create new active sites, promoting the 'fast SCR' pathway."*
+
+*],*
+
+*"important\_descriptor\_weights": {*
+
+*"acidity\_index": 0.85,*
+
+*"reaction\_severity": 0.7,*
+
+*"redox\_potential": -0.6*
+
+*},*
+
+*"cross\_descriptor\_interaction\_hypothesis": [*
+
+*"A synergistic effect is predicted between 'metal\_synergy' and 'acid\_redox\_synergy', potentially widening the active temperature window."*
+
+*],*
+
+*"catalyst\_stability\_prediction\_rationale": "The catalyst is predicted to exhibit high thermal stability due to the resilient support material and optimized calcination protocol, but may be susceptible to sulfur poisoning.",*
+
+*"identified\_reaction\_pathways": [*
+
+*"Langmuir-Hinshelwood (L-H) mechanism is likely dominant at lower temperatures.",*
+
+*"Eley-Rideal (E-R) mechanism may become meaningful at temperatures above 350$^{\circ}$C."*
+
+*],*
+
+*"quantitative\_performance\_metrics\_estimation": {*
+
+*"predicted\_t50\_celsius": 225,*
+
+*"predicted\_t90\_celsius": 310,*
+
+*"predicted\_max\_conversion\_percent": 98.5,*
+
+*"predicted\_selectivity\_percent\_at\_t90": 99.0*
+
+*},*
+
+*"uncertainty\_analysis": {*
+
+*"regions": [*
+
+*"High-temperature (>450$^{\circ}$C) performance is uncertain due to potential phase changes.",*
+
+*"The impact of water vapor on long-term stability is not fully captured."*
+
+*],*
+
+*"contributing\_factors": [*
+
+*"Lack of precise data on surface defect concentration.",*
+
+*"Ambiguity in the exact nature of the active metal oxide phase."*
+
+*]*
+
+*},*
+
+*"optimization\_directives": [*
+
+*"Recommendation: Slightly decrease the calcination temperature to preserve more Brønsted acid sites.",*
+
+*"Recommendation: Investigate the effect of co-doping with a promoter element to enhance redox properties."*
+
+*],*
+
+*"model\_confidence\_assessment": {*
+
+*"overall\_llm\_confidence": 0.88,*
+
+*"mechanistic\_insight\_confidence": 0.92,*
+
+*"quantitative\_prediction\_confidence": 0.81*
+
+*}*
+
+*}*
+\end{Verbatim}
+
+\begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true]
+
+Design rationale: The Knowledge integration stage is central to knowledge distillation. This prompt template, by enforcing a strict and wide-ranging JSON output format, forces the LLM's divergent thinking to converge into a structured, machine-readable knowledge carrier. The JSON schema is designed to cover multiple dimensions, from qualitative hypotheses to quantitative weights and from performance predictions to uncertainty analysis. This approach not only measurably improves the stability and reproducibility of knowledge extraction but also ensures that the generated \(K\_{activated}\) can be smoothly integrated into downstream computational modules like CRA and UGO, which is a key technical guarantee for the automated operation of the entire MCFF framework.

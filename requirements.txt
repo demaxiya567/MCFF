@@ -1,0 +1,118 @@
+# Multi-modal Cognitive Fusion Framework (MCFF) Dependencies
+# Core scientific computing stack
+numpy>=1.21.0,<2.0.0
+pandas>=1.3.0,<2.0.0
+scipy>=1.7.0,<2.0.0
+scikit-learn>=1.0.0,<2.0.0
+xgboost>=1.7.0,<2.0.0
+
+# Deep learning and machine learning frameworks
+torch>=2.0.0,<3.0.0
+transformers>=4.20.0,<5.0.0
+
+# Performance optimization dependencies (order-sensitive installation)
+# Note: Install order can influence wheel build speed and binary reuse
+# Example: pip install -r requirements.txt --force-reinstall --no-cache-dir
+setuptools>=65.0.0,<70.0.0  # Required for advanced compilation features
+wheel>=0.38.0,<1.0.0  # Essential for binary distribution optimization
+
+# TabPFN integration (as specified in project)
+# Note: TabPFN is included as integrated component in ./TabPFN/
+
+# LangChain ecosystem for LLM integration
+langchain>=0.1.0,<1.0.0
+langchain-openai>=0.1.0,<1.0.0
+langchain-ollama>=0.1.0,<1.0.0
+langchain-core>=0.1.0,<1.0.0
+
+# DSPy for advanced prompt optimization
+dspy-ai>=2.4.0,<3.0.0
+
+# Knowledge graph and RAG components
+# Note: GraphRAG implementation included in project
+
+# Optimization libraries
+scikit-optimize>=0.9.0,<1.0.0
+bayesian-optimization>=1.4.0,<2.0.0
+pymoo>=0.6.0,<0.7.0  # Multi-objective optimization (NSGA-II, requires numpy<1.24 on some platforms)
+
+# SHAP for explainability
+shap>=0.42.0,<1.0.0
+
+# Visualization and plotting
+matplotlib>=3.5.0,<4.0.0
+seaborn>=0.11.0,<1.0.0
+plotly>=5.0.0,<6.0.0
+
+# Data processing utilities
+openpyxl>=3.0.0,<4.0.0
+xlsxwriter>=3.0.0,<4.0.0
+
+# API clients
+openai==1.14.0
+anthropic>=0.15.0,<1.0.0
+
+# Scientific computing extensions
+networkx>=2.6.0,<4.0.0
+community>=1.0.0b1
+python-louvain>=0.16,<1.0.0
+
+# Progress tracking and logging
+tqdm>=4.62.0,<5.0.0
+loguru>=0.6.0,<1.0.0
+
+# Additional utilities
+python-dotenv>=0.19.0,<2.0.0
+pyyaml>=6.0,<7.0.0
+requests>=2.25.0,<3.0.0
+beautifulsoup4>=4.10.0,<5.0.0
+
+# Development and testing (optional)
+pytest>=7.0.0,<8.0.0
+pytest-cov>=4.0.0,<5.0.0
+jupyter>=1.0.0,<2.0.0
+notebook>=6.4.0,<8.0.0
+
+# Data validation and type checking
+pydantic>=1.10.0,<3.0.0
+typing-extensions>=4.0.0,<5.0.0
+
+# Performance monitoring
+psutil>=5.8.0,<6.0.0
+memory-profiler>=0.60.0,<1.0.0
+
+# Statistical analysis
+statsmodels>=0.13.0,<1.0.0
+pingouin>=0.5.0,<1.0.0
+
+# Dynamic time warping for curve comparison
+dtaidistance>=2.3.0,<3.0.0
+fastdtw>=0.3.0,<1.0.0
+similaritymeasures>=0.4.0,<1.0.0
+
+# Chemistry-specific utilities
+rdkit>=2022.9.0,<2025.0.0  # Optional, for molecular representations
+ase>=3.22.0,<4.0.0  # Optional, for atomic structure manipulation
+
+# Framework integrity and execution monitoring
+# (removed extra debug tooling to keep dependency surface minimal)
+
+# Advanced runtime optimization (environment-specific)
+# These packages provide significant performance improvements in production
+# but may require specific system configurations
+llama-cpp-python>=0.2.0,<1.0.0  # Enhanced local model acceleration
+faiss-cpu>=1.7.0,<2.0.0  # Optimized similarity search (conflicts with faiss-gpu)
+tensorboard>=2.12.0,<3.0.0  # Advanced monitoring and profiling
+
+# Distributed computing enhancements (optional)
+# Note: Some combinations can cause dependency resolution conflicts on certain systems
+ray>=2.5.0,<3.0.0  # Distributed processing framework
+dask>=2023.5.0,<2025.0.0  # Parallel computing library
+
+# Note: Some packages may require additional system dependencies
+# Refer to installation documentation for platform-specific requirements
+# 
+# If you encounter dependency conflicts during installation, try:
+# 1. pip install --upgrade pip setuptools wheel
+# 2. pip install -r requirements.txt --force-reinstall --no-deps
+# 3. pip check

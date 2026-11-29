@@ -1,0 +1,12 @@
+
+llm:
+  chat:
+    type: openai
+    api_base: http://localhost:8000/v1
+    api_key: dummy
+    model: deepseek-v4-pro
+  embedding:
+    type: openai
+    api_base: http://localhost:8000/v1
+    api_key: dummy
+    model: text-embedding-ada-002
