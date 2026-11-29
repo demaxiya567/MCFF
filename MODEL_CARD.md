@@ -1,4 +1,4 @@
-## Model Card: TabPFN‑MCFF (Multi‑modal Cognitive Fusion Framework)
+## Model Card: TabPFN-MCFF (Multi-modal Cognitive Fusion Framework)
 
 ### Overview
 - **Purpose**: Few‑shot (n≤10) catalyst performance prediction and optimization for Methanol‑SCR and CO‑SCR, with cross‑domain validation on perovskite bandgap prediction.

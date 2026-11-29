@@ -1,6 +1,6 @@
 # TabPFN-MCFF: An Implementation of the Multi-modal Cognitive Fusion Framework
 
-> This repository contains the implementation of the **Multi-modal Cognitive Fusion Framework (MCFF)**, as described in our publication. The distributed implementation is named **TabPFN-MCFF** because it incorporates and builds upon TabPFN v2 source code.
+> This repository implements the **Multi-modal Cognitive Fusion Framework (MCFF)** under the name **TabPFN-MCFF**, aligned with the bundled Zenodo software release. TabPFN v2 is included as the tabular inference backend.
 
 [![Python Version](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://python.org)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)

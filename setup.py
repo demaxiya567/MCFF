@@ -161,8 +161,7 @@ setup(
     },
     
     project_urls={
-        "Source": "https://github.com/demaxiya567/TabPFN-MCFF",
-     "Tracker": "https://github.com/demaxiya567/TabPFN-MCFF/issues",
+        "Source": "https://github.com/demaxiya567/MCFF",
     },
     
     platforms=["any"],
