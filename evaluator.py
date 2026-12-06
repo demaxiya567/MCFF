@@ -30,6 +30,17 @@ class Evaluator:
 
     CANONICAL_T_GRID = np.arange(150, 651, 25)
 
+    # Temperature grid the published library curves are stored on; see Supplement
+    # S2.1. Shape metrics resample onto CANONICAL_T_GRID, but trial-level R2 is
+    # computed here so it matches the reported statistic.
+    PUBLICATION_T_GRID = np.array([150.0, 233.0, 317.0, 400.0, 483.0, 567.0, 650.0])
+
+    def resample_to_publication_grid(self, curve: np.ndarray) -> np.ndarray:
+        """Resample one temperature--conversion curve to PUBLICATION_T_GRID."""
+        curve = np.array(curve, dtype=float)
+        curve = curve[curve[:, 0].argsort()]
+        return _resample(curve[:, 0], curve[:, 1], self.PUBLICATION_T_GRID)
+
     def calculate_frechet_distance(self, data_true: np.ndarray, data_pred: np.ndarray) -> float:
         if data_true.ndim != 2 or data_pred.ndim != 2:
             raise ValueError("Input data must be 2D arrays")
@@ -133,6 +144,39 @@ class Evaluator:
         f = interp1d(x, y, kind='linear', fill_value='extrapolate')
         x_new = np.linspace(x.min(), x.max(), num_points)
         return x_new, f(x_new)
+
+    def evaluate_trial(self, pairs):
+        """Pooled R2 over the held-out curves of one split trial.
+
+        `pairs` is an iterable of (y_true, y_pred) curves. Both are resampled to
+        PUBLICATION_T_GRID, concatenated, and scored with a single pooled
+        SSE/SST about the pooled mean of the true values.
+        """
+        y_true_all = []
+        y_pred_all = []
+        for y_true, y_pred in pairs:
+            y_true_all.append(self.resample_to_publication_grid(y_true))
+            y_pred_all.append(self.resample_to_publication_grid(y_pred))
+        if not y_true_all:
+            return float("nan")
+        y_true_cat = np.concatenate(y_true_all)
+        y_pred_cat = np.concatenate(y_pred_all)
+        sse = float(np.sum((y_true_cat - y_pred_cat) ** 2))
+        sst = float(np.sum((y_true_cat - y_true_cat.mean()) ** 2))
+        return 1.0 - sse / sst
+
+    def evaluate_trials(self, trials):
+        """Per-trial pooled R2, then mean and sample SD across trials.
+
+        `trials` is an iterable of trial payloads, each one an iterable of
+        (y_true, y_pred) curves.
+        """
+        per_trial = [self.evaluate_trial(t) for t in trials]
+        per_trial = np.array([v for v in per_trial if np.isfinite(v)], dtype=float)
+        if per_trial.size == 0:
+            return {"per_trial": per_trial, "mean": float("nan"), "sd": float("nan")}
+        sd = float(per_trial.std(ddof=1)) if per_trial.size > 1 else float("nan")
+        return {"per_trial": per_trial, "mean": float(per_trial.mean()), "sd": sd}
 
     def evaluate_prediction(self, y_true, y_pred):
         y_true = np.array(y_true)
