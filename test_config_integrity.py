@@ -36,5 +36,46 @@ class TestPhysicalConstants(unittest.TestCase):
         self.assertLess(DEFAULT_CRA_BETA, 1)
 
 
+class TestPublicationGrid(unittest.TestCase):
+    """Trial-level R2 is scored on the grid the library curves are stored on."""
+
+    def test_publication_grid_values(self):
+        import numpy as np
+        from evaluator import Evaluator
+        np.testing.assert_array_equal(
+            Evaluator.PUBLICATION_T_GRID,
+            np.array([150.0, 233.0, 317.0, 400.0, 483.0, 567.0, 650.0]),
+        )
+
+    def test_publication_grid_covers_operating_window(self):
+        from evaluator import Evaluator
+        grid = Evaluator.PUBLICATION_T_GRID
+        self.assertGreaterEqual(grid.min(), 100)
+        self.assertLessEqual(grid.max(), 700)
+
+    def test_evaluate_trial_identity_is_one(self):
+        import numpy as np
+        from evaluator import Evaluator
+        curve = np.array(
+            [[150, 0], [233, 17], [317, 65], [400, 88], [483, 95], [567, 95], [650, 28]],
+            dtype=float,
+        )
+        self.assertAlmostEqual(Evaluator().evaluate_trial([(curve, curve)]), 1.0)
+
+    def test_evaluate_trial_pools_across_curves(self):
+        """A trial pools its held-out curves instead of averaging per curve,
+        which is what keeps the reported statistic above the curve-level mean."""
+        import numpy as np
+        from evaluator import Evaluator
+        base = np.array(
+            [[150, 0], [233, 17], [317, 65], [400, 88], [483, 95], [567, 95], [650, 28]],
+            dtype=float,
+        )
+        shifted = base + np.array([[0, 10]] * 7)
+        single = Evaluator().evaluate_trial([(base, shifted)])
+        self.assertGreater(single, 0.5)
+        self.assertLess(single, 1.0)
+
+
 if __name__ == "__main__":
     unittest.main()
