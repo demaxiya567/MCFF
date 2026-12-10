@@ -9,10 +9,18 @@ from typing import Dict, List, Tuple, Any, Optional, Union, Callable
 from pathlib import Path
 
 # Import our data processing modules
-from .tensor_manifold_projection import TensorManifoldProjector as CatalystDataProcessor
-from .topological_invariant_transform import TopologicalInvariantTransformer as DataTransformer
-from .variational_functional_optimization import VariationalFunctionalOptimizer as OutputCalibrator
-from .hamiltonian_eigenvalue_modulation import HamiltonianEigenvalueModulator as ReactionDataHandler
+# Adapters live at the repository root rather than inside the vendored package, so
+# they resolve relatively only when the package is imported from its own tree.
+try:
+    from .tensor_manifold_projection import TensorManifoldProjector as CatalystDataProcessor
+    from .topological_invariant_transform import TopologicalInvariantTransformer as DataTransformer
+    from .variational_functional_optimization import VariationalFunctionalOptimizer as OutputCalibrator
+    from .hamiltonian_eigenvalue_modulation import HamiltonianEigenvalueModulator as ReactionDataHandler
+except ImportError:
+    from tensor_manifold_projection import TensorManifoldProjector as CatalystDataProcessor
+    from topological_invariant_transform import TopologicalInvariantTransformer as DataTransformer
+    from variational_functional_optimization import VariationalFunctionalOptimizer as OutputCalibrator
+    from hamiltonian_eigenvalue_modulation import HamiltonianEigenvalueModulator as ReactionDataHandler
 
 # Try to import TabPFN
 try:
