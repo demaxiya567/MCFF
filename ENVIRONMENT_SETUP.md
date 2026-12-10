@@ -23,6 +23,7 @@
 2. **Install dependencies**:
    ```bash
    pip install -r requirements.txt
+   pip install -e ./TabPFN   # the TabPFN package is vendored, not on PyPI
    ```
 
 3. **Run validation test**:

@@ -34,6 +34,9 @@ We recommend using a dedicated virtual environment.
 
 # 2. Install dependencies
 pip install -r requirements.txt
+
+# 3. Register the bundled TabPFN package (it ships in ./TabPFN, not on PyPI)
+pip install -e ./TabPFN
 ```
 For any installation issues, please refer to the `Performance and Troubleshooting` section.
 
@@ -138,6 +141,28 @@ run_optimization(
 )
 ```
 
+### Recomputing the Reported R2
+
+The published curve files live on the 7-point temperature grid used for the
+literature benchmark library (150/233/317/400/483/567/650 °C, see Supplement
+S2.1): `library_true_curves.csv`, `predictions_t4.csv`, `splits_100x10.csv`.
+
+With those three files and the split assignments, the trial-level score is
+reproducible in one step:
+
+```bash
+python recompute_paper_r2.py <dir-with-the-three-csv> --method MCFF
+```
+
+Each trial is scored by pooling its held-out curves and taking a single SSE/SST
+about the pooled mean, which is the quantity reported in the paper
+(`0.850 +/- 0.034`; unrounded `0.8516 +/- 0.0313`).
+
+`CANONICAL_T_GRID` (21 points, 25 °C) is a separate, dense alignment domain
+used by the shape metrics (Frechet / KL / DTW); the same trials scored there,
+via `--grid canonical`, give `0.8443`. The gap is well inside the trial-to-trial SD, so the two domains
+do not change any conclusion.
+
 ## Reproducibility with Docker (Recommended for Reviewers)
 
 To ensure a fully consistent and optimized environment, we provide a Docker container hosted on GitHub Container Registry (GHCR). This is the recommended method for reproducing our results as it encapsulates the exact software environment, including system libraries and package versions.
@@ -206,6 +231,7 @@ MCFF/
 ├── llm_integration.py          # LLM knowledge activation components
 ├── data_processor.py           # Data preprocessing and feature engineering
 ├── evaluator.py                # Performance evaluation metrics
+├── recompute_paper_r2.py       # Trial-level R2 from the released source data
 ├── multi_objective_optimizer.py # Multi-objective optimization algorithms
 ├── TabPFN/                     # Integrated TabPFN module
 ├── requirements.txt            # Project dependencies
