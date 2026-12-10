@@ -9,7 +9,7 @@
 - **Tasks/Sources**:
   - Methanol‑SCR & CO‑SCR: curated experiments/literature; 36 independent hold‑out samples for final evaluation.
   - Perovskite bandgap: Materials Project (see main text and Supplement S2.6).
-- **Access**: Code and data (including splits) are available on Zenodo (DOI: 10.5281/zenodo.17120513).
+- **Access**: Source data (including the split files) ship with the paper as the Source Data archive; the code is public in this repository. The Zenodo record (DOI: 10.5281/zenodo.17120513) is kept as the archive snapshot of the reviewed version.
 - **Preprocessing**: Standardized temperature grids as defined in Supplement S2.1 (literature benchmarking library: 7-point grid, 150/233/317/400/483/567/650 °C; in-house validation: 50 °C step over 150–600 °C) for a unified evaluation domain; feature standardization and fold‑internal fitting; no cross‑fold leakage.
 
 ### Evaluation
@@ -35,4 +35,4 @@
 - Few‑shot catalyst formulation screening, temperature–conversion curve prediction, knowledge‑guided experiment planning/optimization, with expert oversight.
 
 ### License
-- Apache‑2.0 (aligned with the Zenodo record).
+- Apache‑2.0.
